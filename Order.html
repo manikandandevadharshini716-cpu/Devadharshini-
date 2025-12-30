@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order</title>
+<style>
+body{
+    font-family:'Trebuchet MS';
+    background: linear-gradient(to right,#ffecd2,#fcb69f);
+}
+.box{
+    width:360px;
+    margin:100px auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+}
+h2{color:#994d00;text-align:center;}
+input,select{
+    width:100%;
+    padding:8px;
+    border-radius:6px;
+    margin:6px 0;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#994d00;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2>Place Your Order 🧁</h2>
+
+<label>Dessert</label>
+<select id="item">
+<option value="250">Chocolate Cake - ₹250</option>
+<option value="120">Ice Cream - ₹120</option>
+</select>
+
+<label>Quantity</label>
+<input type="number" id="qty" value="1">
+
+<button onclick="bill()">Calculate Bill</button>
+<p id="total"></p>
+
+<a href="Thank You.html"><button>Confirm Order</button></a>
+</div>
+
+<script>
+function bill(){
+let p=document.getElementById("item").value;
+let q=document.getElementById("qty").value;
+document.getElementById("total").innerHTML="Total = ₹"+(p*q);
+}
+</script>
+</body>
+</html>
